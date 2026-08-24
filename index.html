@@ -156,6 +156,12 @@
     padding:11px 12px;color:var(--text-primary);font-family:var(--font-mono);font-size:14px;text-align:center;
   }
   .field-input:focus{border-color:var(--accent);}
+  .pd-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  @media (max-width:520px){ .pd-grid{grid-template-columns:1fr;} }
+  .pd-dial-badge{display:flex;align-items:center;justify-content:center;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg-panel-raised);font-family:var(--font-mono);font-size:13px;color:var(--text-dim);white-space:nowrap;}
+  .field-input.pd-text{text-align:start;font-family:var(--font-body);font-size:14.5px;}
+  .auth-body .field-input{border-radius:10px;padding:13px 14px;border-width:1.5px;}
+  .auth-body .field-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim);}
   .stepper{display:flex;align-items:center;gap:8px;}
   .step-btn{width:36px;height:40px;border-radius:8px;background:var(--bg-panel-raised);border:1px solid var(--border);font-size:16px;color:var(--text-muted);flex-shrink:0;}
   .step-btn:hover{color:var(--accent);}
@@ -324,7 +330,7 @@
 
   /* ===== instrument browser ===== */
   .browser-box{max-width:480px;}
-  .browser-search{width:100%;background:var(--bg-input);border:1px solid var(--border);border-radius:9px;padding:11px 14px;color:var(--text-primary);font-size:14px;text-align:right;}
+  .browser-search{width:100%;background:var(--bg-input);border:1px solid var(--border);border-radius:9px;padding:11px 14px;color:var(--text-primary);font-size:14px;text-align:start;}
   .browser-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;overscroll-behavior-x:contain;}
   .browser-tabs::-webkit-scrollbar{display:none;}
   .browser-tab{flex-shrink:0;padding:7px 13px;border-radius:20px;font-size:12.5px;color:var(--text-muted);background:var(--bg-panel-raised);border:1px solid var(--border);white-space:nowrap;}
@@ -734,6 +740,7 @@ async function checkIsAdmin(){
   }
 }
 let pendingVerifyEmail = null;
+let pendingCompleteProfileUser = null;
 let pendingResetEmail = null;
 
 async function authSignUp(email, password, firstName, lastName){
@@ -1252,6 +1259,34 @@ const translations = {
 "cancelBtn": "تراجع",
 "loginScreenTitle": "تسجيل الدخول — كابيتال برو",
 "loginScreenNote": "سجّلت خروجك بنجاح. سجّل دخولك للمتابعة إلى حسابك.",
+"pdScreenTitle": "استكمال البيانات الشخصية",
+"pdScreenSub": "خطوة أخيرة قبل ما تدخل حسابك — البيانات دي مطلوبة لإكمال فتح الحساب.",
+"pdBirthCountry": "بلد الميلاد",
+"pdBirthCity": "مدينة الميلاد",
+"pdBirthCityPlaceholder": "اختر بلد الميلاد أولًا",
+"pdGovernorate": "المحافظة",
+"pdCity": "المدينة",
+"pdCityPlaceholder": "مدينة الإقامة",
+"pdDistrict": "الحي",
+"pdStreet": "الشارع",
+"pdPostalCode": "الرمز البريدي",
+"pdBuildingNumber": "رقم المبنى",
+"pdUnitNumber": "رقم الوحدة",
+"pdNationalId": "رقم الهوية",
+"pdMaritalStatus": "الحالة الاجتماعية",
+"pdEducationLevel": "المستوى التعليمي",
+"pdWhatsapp": "رقم التواصل (واتساب)",
+"pdWhatsappPlaceholder": "5xxxxxxxx",
+"pdWhatsappHint": "كود الدولة بيتحدد تلقائيًا حسب بلد الميلاد اللي اخترته فوق.",
+"pdAltPhone": "رقم إضافي (اختياري)",
+"pdSelectPlaceholder": "اختر...",
+"pdRequiredMsg": "لازم تملأ كل الحقول (ما عدا الرقم الإضافي، ده اختياري).",
+"pdSubmitBtn": "تأكيد ومتابعة",
+"pdSavingMsg": "جاري الحفظ...",
+"pdEditBtn": "📋 تعديل البيانات الشخصية",
+"pdModalTitle": "البيانات الشخصية",
+"pdSaveBtn": "حفظ التعديلات",
+"pdSavedMsg": "تم حفظ بياناتك بنجاح.",
 "profileTitle": "الملف الشخصي",
 "nameLabel": "الاسم",
 "demoTraderName": "متداول كابيتال برو",
@@ -1396,6 +1431,7 @@ const translations = {
 "withdrawTitle": "طلب سحب أموال",
 "withdrawIntro": "أدخل بيانات حسابك البنكي والمبلغ الذي ترغب في سحبه، وسيتواصل معك فريق كابيتال برو لإتمام عملية السحب.",
 "bankNameLabel": "اسم البنك",
+"bankNamePlaceholder": "بنك الراجحي",
 "bankAccountLabel": "رقم الحساب البنكي",
 "ibanLabel": "الآيبان (IBAN)",
 "withdrawAmountLabel": "المبلغ الذي ترغب في سحبه",
@@ -1575,6 +1611,34 @@ const translations = {
 "cancelBtn": "Cancel",
 "loginScreenTitle": "Log In — Capital Pro",
 "loginScreenNote": "You've been logged out. Log back in to continue to your account.",
+"pdScreenTitle": "Complete Your Personal Details",
+"pdScreenSub": "One last step before you enter your account — this information is required to finish opening your account.",
+"pdBirthCountry": "Country of birth",
+"pdBirthCity": "City of birth",
+"pdBirthCityPlaceholder": "Choose a country first",
+"pdGovernorate": "Region",
+"pdCity": "City",
+"pdCityPlaceholder": "City of residence",
+"pdDistrict": "District",
+"pdStreet": "Street",
+"pdPostalCode": "Postal code",
+"pdBuildingNumber": "Building number",
+"pdUnitNumber": "Unit number",
+"pdNationalId": "National ID number",
+"pdMaritalStatus": "Marital status",
+"pdEducationLevel": "Education level",
+"pdWhatsapp": "WhatsApp number",
+"pdWhatsappPlaceholder": "5xxxxxxxx",
+"pdWhatsappHint": "The dial code is set automatically from the country of birth you chose above.",
+"pdAltPhone": "Additional number (optional)",
+"pdSelectPlaceholder": "Select...",
+"pdRequiredMsg": "Please fill in all fields (the additional number is optional).",
+"pdSubmitBtn": "Confirm & Continue",
+"pdSavingMsg": "Saving...",
+"pdEditBtn": "📋 Edit Personal Details",
+"pdModalTitle": "Personal Details",
+"pdSaveBtn": "Save Changes",
+"pdSavedMsg": "Your details were saved successfully.",
 "profileTitle": "Profile",
 "nameLabel": "Name",
 "demoTraderName": "Capital Pro Trader",
@@ -1719,6 +1783,7 @@ const translations = {
 "withdrawTitle": "Withdrawal Request",
 "withdrawIntro": "Enter your bank account details and the amount you'd like to withdraw, and the Capital Pro team will contact you to complete the withdrawal.",
 "bankNameLabel": "Bank name",
+"bankNamePlaceholder": "Al Rajhi Bank",
 "bankAccountLabel": "Bank account number",
 "ibanLabel": "IBAN",
 "withdrawAmountLabel": "Amount to withdraw",
@@ -3762,6 +3827,17 @@ function authGateHTML(state, canCancel){
         ${cancelHTML}
         <div class="auth-switch-line"><a href="#" id="gateResendLink" class="auth-link">${t('resendCodeLink')}</a></div>
       </div>`;
+  } else if(state === 'completeProfile'){
+    inner = `
+      <div class="auth-card-head">
+        <div class="auth-card-title">${t('pdScreenTitle')}</div>
+        <div class="auth-card-sub">${t('pdScreenSub')}</div>
+      </div>
+      <div class="auth-body">
+        ${personalDetailsFormHTML({})}
+        <div id="gateError" class="auth-error"></div>
+        <button class="auth-primary-btn" id="gateSubmit">${t('pdSubmitBtn')}</button>
+      </div>`;
   } else if(state === 'forgot'){
     inner = `
       <div class="auth-card-head">
@@ -3902,7 +3978,7 @@ function mountLoginGate(state, canCancel){
         }
         return;
       }
-      onAuthSuccess(data.user);
+      proceedAfterVerify(data.user);
     };
     const link = document.getElementById('gateSwitchLink');
     if(link) link.onclick = (e)=>{ e.preventDefault(); showLoginGate('signup', canCancel); };
@@ -3944,7 +4020,7 @@ function mountLoginGate(state, canCancel){
       const { data, error } = await authVerifyOtp(pendingVerifyEmail, code);
       setGateLoading(false);
       if(error){ showGateError(t('verifyErrorMsg')); return; }
-      onAuthSuccess(data.user);
+      proceedAfterVerify(data.user);
     };
     const resend = document.getElementById('gateResendLink');
     if(resend) resend.onclick = async (e)=>{
@@ -3953,6 +4029,27 @@ function mountLoginGate(state, canCancel){
       await authResendCode(pendingVerifyEmail);
       const info = document.getElementById('gateInfo');
       if(info){ info.textContent = t('resendSentMsg'); info.style.display = 'block'; }
+    };
+  }
+
+  if(state === 'completeProfile'){
+    wirePersonalDetailsForm();
+    document.getElementById('gateSubmit').onclick = async ()=>{
+      if(!pendingCompleteProfileUser){ showGateError(t('authGenericError')); return; }
+      const fields = readPersonalDetailsForm('gateError');
+      if(!fields) return;
+      setGateLoading(true);
+      try {
+        const { error } = await supabaseClient.rpc('update_my_profile_details', fields);
+        setGateLoading(false);
+        if(error) throw error;
+        const user = pendingCompleteProfileUser;
+        pendingCompleteProfileUser = null;
+        onAuthSuccess(user);
+      } catch(err){
+        setGateLoading(false);
+        showGateError(safeErrorMessage(err, t('authGenericError')));
+      }
     };
   }
 
@@ -3990,7 +4087,7 @@ function mountLoginGate(state, canCancel){
       if(updateError){ showGateError(safeErrorMessage(updateError, t('authGenericError'))); return; }
       pendingResetEmail = null;
       pendingVerifyEmail = null;
-      onAuthSuccess(data.user);
+      proceedAfterVerify(data.user);
     };
     const resend = document.getElementById('gateResendLink');
     if(resend) resend.onclick = async (e)=>{
@@ -4110,6 +4207,23 @@ function startFrozenPolling(){
       console.warn('periodic frozen-account check failed:', err);
     }
   }, 120000);
+}
+/* Gate: after any successful auth (signup verification, login, or password
+   reset) check whether this user still needs to fill the mandatory personal
+   details. If so, show that screen first instead of entering the app —
+   covers both brand-new signups AND anyone who closed the tab mid-way. */
+async function proceedAfterVerify(user){
+  try {
+    const { data } = await supabaseClient.from('profiles').select('profile_completed').eq('id', user.id).maybeSingle();
+    if(data && data.profile_completed === false){
+      pendingCompleteProfileUser = user;
+      showLoginGate('completeProfile', false);
+      return;
+    }
+  } catch(err){
+    console.warn('could not check profile_completed:', err);
+  }
+  onAuthSuccess(user);
 }
 async function onAuthSuccess(user){
   currentUser = user;
@@ -4262,11 +4376,56 @@ function openProfileModal(){
     ${plansHTML}
     <div class="switch-row"><span>${t('balance')}</span><span class="notif-time" id="profBalance">${fmt(balance,2)}</span></div>
     <button class="modal-btn primary" id="profSubscribeBtn" style="margin-top:8px;">${t('subscribeBtn')}</button>
+    <button class="modal-btn ghost" id="profEditDetailsBtn">${t('pdEditBtn')}</button>
     <button class="modal-btn ghost" id="profClose">${t('closeBtn')}</button>
   `);
   document.getElementById('profClose').onclick = closeModal;
   const subBtn = document.getElementById('profSubscribeBtn');
   if(subBtn) subBtn.onclick = ()=>{ closeModal(); openSubscriptionModal(); };
+  const editBtn = document.getElementById('profEditDetailsBtn');
+  if(editBtn) editBtn.onclick = ()=>{ openPersonalDetailsModal(); };
+}
+/* Lets a logged-in client review/update the personal details collected at
+   signup. Reuses the exact same form + RPC as the mandatory signup step —
+   every field stays editable for now (no "locked" fields defined yet). */
+async function openPersonalDetailsModal(){
+  openModal(t('pdModalTitle'), `<div class="modal-note">${t('authLoadingWord')}</div>`);
+  let row = {};
+  try {
+    const { data, error } = await supabaseClient.from('profiles').select('*').eq('id', currentUser.id).maybeSingle();
+    if(error) throw error;
+    if(data) row = data;
+  } catch(err){
+    console.warn('could not load personal details:', err);
+  }
+  openModal(t('pdModalTitle'), `
+    ${personalDetailsFormHTML(row)}
+    <div id="pdEditMsg" style="font-size:12.5px;margin-top:8px;"></div>
+    <button class="modal-btn primary" id="pdSaveBtn" style="margin-top:10px;width:100%;">${t('pdSaveBtn')}</button>
+    <button class="modal-btn ghost" id="pdEditCloseBtn" style="margin-top:8px;width:100%;">${t('closeBtn')}</button>
+  `);
+  wirePersonalDetailsForm();
+  document.getElementById('pdEditCloseBtn').onclick = closeModal;
+  document.getElementById('pdSaveBtn').onclick = async ()=>{
+    const fields = readPersonalDetailsForm('pdEditMsg');
+    if(!fields) return;
+    const btn = document.getElementById('pdSaveBtn');
+    btn.disabled = true;
+    const msgEl = document.getElementById('pdEditMsg');
+    msgEl.style.color = 'var(--text-dim)';
+    msgEl.textContent = t('pdSavingMsg');
+    try {
+      const { error } = await supabaseClient.rpc('update_my_profile_details', fields);
+      if(error) throw error;
+      msgEl.style.color = 'var(--buy)';
+      msgEl.textContent = t('pdSavedMsg');
+    } catch(err){
+      msgEl.style.color = 'var(--sell)';
+      msgEl.textContent = safeErrorMessage(err, t('authGenericError'));
+    } finally {
+      btn.disabled = false;
+    }
+  };
 }
 
 /* ---- Support / contact-admin modal ---- */
@@ -4277,11 +4436,11 @@ function openSupportModal(prefill){
     <div class="modal-note">${t('supportIntro')}</div>
     <div class="form-row">
       <span class="field-label">${t('supportSubjectLabel')}</span>
-      <input class="field-input" style="text-align:right;" id="supportSubject" placeholder="${t('supportSubjectPlaceholder')}" value="${prefill.subject ? prefill.subject.replace(/"/g,'&quot;') : ''}">
+      <input class="field-input" style="text-align:start;" id="supportSubject" placeholder="${t('supportSubjectPlaceholder')}" value="${prefill.subject ? prefill.subject.replace(/"/g,'&quot;') : ''}">
     </div>
     <div class="form-row">
       <span class="field-label">${t('supportMessageLabel')}</span>
-      <textarea class="field-input" style="text-align:right;min-height:110px;resize:vertical;font-family:var(--font-body);" id="supportMessage" placeholder="${t('supportMessagePlaceholder')}">${prefill.message || ''}</textarea>
+      <textarea class="field-input" style="text-align:start;min-height:110px;resize:vertical;font-family:var(--font-body);" id="supportMessage" placeholder="${t('supportMessagePlaceholder')}">${prefill.message || ''}</textarea>
     </div>
     <div id="supportError" style="color:var(--sell);font-size:12.5px;display:none;"></div>
     <button class="modal-btn primary" id="supportSubmitBtn">${t('supportSendBtn')}</button>
@@ -5994,6 +6153,217 @@ function openPortfolioModal(){
   document.getElementById('subscribeFromPortfolioBtn').onclick = ()=>{ closeModal(); openSubscriptionModal(); };
 }
 
+/* ============ Personal-details reference data (used in signup completion + profile editing) ============ */
+// [iso2, name_ar, name_en, dial_code]
+const WORLD_COUNTRIES = [
+['SA','السعودية','Saudi Arabia','966'],['AE','الإمارات','United Arab Emirates','971'],['EG','مصر','Egypt','20'],
+['KW','الكويت','Kuwait','965'],['QA','قطر','Qatar','974'],['BH','البحرين','Bahrain','973'],['OM','عُمان','Oman','968'],
+['JO','الأردن','Jordan','962'],['LB','لبنان','Lebanon','961'],['SY','سوريا','Syria','963'],['IQ','العراق','Iraq','964'],
+['YE','اليمن','Yemen','967'],['PS','فلسطين','Palestine','970'],['LY','ليبيا','Libya','218'],['TN','تونس','Tunisia','216'],
+['DZ','الجزائر','Algeria','213'],['MA','المغرب','Morocco','212'],['SD','السودان','Sudan','249'],['SO','الصومال','Somalia','252'],
+['DJ','جيبوتي','Djibouti','253'],['KM','جزر القمر','Comoros','269'],['MR','موريتانيا','Mauritania','222'],
+['TR','تركيا','Turkey','90'],['IR','إيران','Iran','98'],['PK','باكستان','Pakistan','92'],['IN','الهند','India','91'],
+['BD','بنغلاديش','Bangladesh','880'],['LK','سريلانكا','Sri Lanka','94'],['NP','نيبال','Nepal','977'],
+['PH','الفلبين','Philippines','63'],['ID','إندونيسيا','Indonesia','62'],['MY','ماليزيا','Malaysia','60'],
+['SG','سنغافورة','Singapore','65'],['TH','تايلاند','Thailand','66'],['VN','فيتنام','Vietnam','84'],
+['CN','الصين','China','86'],['JP','اليابان','Japan','81'],['KR','كوريا الجنوبية','South Korea','82'],
+['AF','أفغانستان','Afghanistan','93'],['UZ','أوزبكستان','Uzbekistan','998'],['KZ','كازاخستان','Kazakhstan','7'],
+['AZ','أذربيجان','Azerbaijan','994'],['AM','أرمينيا','Armenia','374'],['GE','جورجيا','Georgia','995'],
+['RU','روسيا','Russia','7'],['UA','أوكرانيا','Ukraine','380'],['BY','بيلاروسيا','Belarus','375'],
+['PL','بولندا','Poland','48'],['CZ','التشيك','Czechia','420'],['SK','سلوفاكيا','Slovakia','421'],
+['HU','المجر','Hungary','36'],['RO','رومانيا','Romania','40'],['BG','بلغاريا','Bulgaria','359'],
+['GR','اليونان','Greece','30'],['CY','قبرص','Cyprus','357'],['IT','إيطاليا','Italy','39'],
+['ES','إسبانيا','Spain','34'],['PT','البرتغال','Portugal','351'],['FR','فرنسا','France','33'],
+['DE','ألمانيا','Germany','49'],['NL','هولندا','Netherlands','31'],['BE','بلجيكا','Belgium','32'],
+['CH','سويسرا','Switzerland','41'],['AT','النمسا','Austria','43'],['GB','المملكة المتحدة','United Kingdom','44'],
+['IE','أيرلندا','Ireland','353'],['SE','السويد','Sweden','46'],['NO','النرويج','Norway','47'],
+['DK','الدنمارك','Denmark','45'],['FI','فنلندا','Finland','358'],['IS','آيسلندا','Iceland','354'],
+['EE','إستونيا','Estonia','372'],['LV','لاتفيا','Latvia','371'],['LT','ليتوانيا','Lithuania','370'],
+['HR','كرواتيا','Croatia','385'],['RS','صربيا','Serbia','381'],['SI','سلوفينيا','Slovenia','386'],
+['BA','البوسنة والهرسك','Bosnia and Herzegovina','387'],['AL','ألبانيا','Albania','355'],['MK','مقدونيا الشمالية','North Macedonia','389'],
+['MT','مالطا','Malta','356'],['LU','لوكسمبورغ','Luxembourg','352'],
+['US','الولايات المتحدة','United States','1'],['CA','كندا','Canada','1'],['MX','المكسيك','Mexico','52'],
+['BR','البرازيل','Brazil','55'],['AR','الأرجنتين','Argentina','54'],['CL','تشيلي','Chile','56'],
+['CO','كولومبيا','Colombia','57'],['PE','بيرو','Peru','51'],['VE','فنزويلا','Venezuela','58'],
+['EC','الإكوادور','Ecuador','593'],['UY','الأوروجواي','Uruguay','598'],['BO','بوليفيا','Bolivia','591'],
+['PY','باراغواي','Paraguay','595'],['CU','كوبا','Cuba','53'],['DO','جمهورية الدومينيكان','Dominican Republic','1'],
+['ZA','جنوب أفريقيا','South Africa','27'],['NG','نيجيريا','Nigeria','234'],['KE','كينيا','Kenya','254'],
+['ET','إثيوبيا','Ethiopia','251'],['GH','غانا','Ghana','233'],['TZ','تنزانيا','Tanzania','255'],
+['UG','أوغندا','Uganda','256'],['SN','السنغال','Senegal','221'],['CI','ساحل العاج','Ivory Coast','225'],
+['CM','الكاميرون','Cameroon','237'],['ZM','زامبيا','Zambia','260'],['ZW','زيمبابوي','Zimbabwe','263'],
+['RW','رواندا','Rwanda','250'],['AU','أستراليا','Australia','61'],['NZ','نيوزيلندا','New Zealand','64'],
+['HK','هونغ كونغ','Hong Kong','852'],['TW','تايوان','Taiwan','886'],['MM','ميانمار','Myanmar','95'],
+['KH','كمبوديا','Cambodia','855'],['LA','لاوس','Laos','856'],['MN','منغوليا','Mongolia','976'],
+['TM','تركمانستان','Turkmenistan','993'],['TJ','طاجيكستان','Tajikistan','992'],['KG','قيرغيزستان','Kyrgyzstan','996'],
+['MD','مولدوفا','Moldova','373'],['MC','موناكو','Monaco','377'],['LI','ليختنشتاين','Liechtenstein','423'],
+['SM','سان مارينو','San Marino','378'],['VA','الفاتيكان','Vatican City','379'],['AD','أندورا','Andorra','376'],
+];
+const SAUDI_REGIONS = [
+  {id:'riyadh', ar:'الرياض', en:'Riyadh'}, {id:'makkah', ar:'مكة المكرمة', en:'Makkah'},
+  {id:'madinah', ar:'المدينة المنورة', en:'Madinah'}, {id:'qassim', ar:'القصيم', en:'Qassim'},
+  {id:'eastern', ar:'المنطقة الشرقية', en:'Eastern Province'}, {id:'asir', ar:'عسير', en:'Asir'},
+  {id:'tabuk', ar:'تبوك', en:'Tabuk'}, {id:'hail', ar:'حائل', en:'Hail'},
+  {id:'northern_borders', ar:'الحدود الشمالية', en:'Northern Borders'}, {id:'jazan', ar:'جازان', en:'Jazan'},
+  {id:'najran', ar:'نجران', en:'Najran'}, {id:'baha', ar:'الباحة', en:'Al Baha'}, {id:'jouf', ar:'الجوف', en:'Al Jouf'},
+];
+const MARITAL_STATUS_OPTIONS = [
+  {id:'single', ar:'أعزب / عزباء', en:'Single'}, {id:'married', ar:'متزوج / متزوجة', en:'Married'},
+  {id:'divorced', ar:'مطلّق / مطلّقة', en:'Divorced'}, {id:'widowed', ar:'أرمل / أرملة', en:'Widowed'},
+];
+const EDUCATION_LEVELS = [
+  {id:'below_high_school', ar:'أقل من الثانوية', en:'Below high school'},
+  {id:'high_school', ar:'ثانوية عامة', en:'High school'},
+  {id:'diploma', ar:'دبلوم', en:'Diploma'},
+  {id:'bachelor', ar:'بكالوريوس', en:'Bachelor\'s degree'},
+  {id:'master', ar:'ماجستير', en:'Master\'s degree'},
+  {id:'phd', ar:'دكتوراه', en:'PhD'},
+];
+function countryLabel(c){ return lang==='ar' ? c[1] : c[2]; }
+function findCountry(iso2){ return WORLD_COUNTRIES.find(c=>c[0]===iso2); }
+async function fetchCitiesForCountry(countryNameEn){
+  try {
+    const res = await fetch('https://countriesnow.space/api/v0.1/countries/cities', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ country: countryNameEn })
+    });
+    const json = await res.json();
+    if(json && !json.error && Array.isArray(json.data)) return json.data;
+    return [];
+  } catch(err){
+    console.warn('city lookup failed:', err);
+    return [];
+  }
+}
+/* Builds the personal-details form markup, shared by the mandatory
+   "complete your profile" step right after signup AND the later profile-edit
+   modal. `p` is an optional prefill object using the same keys the RPC takes. */
+function personalDetailsFormHTML(p){
+  p = p || {};
+  const countryOptions = WORLD_COUNTRIES.map(c=>
+    `<option value="${c[0]}" ${p.birth_country_iso===c[0]?'selected':''}>${countryLabel(c)}</option>`
+  ).join('');
+  const dialOptions = WORLD_COUNTRIES.map(c=>
+    `<option value="${c[3]}" data-iso="${c[0]}" ${p.alt_dial_code===c[3]?'selected':''}>+${c[3]} ${countryLabel(c)}</option>`
+  ).join('');
+  const regionOptions = SAUDI_REGIONS.map(r=>
+    `<option value="${r.id}" ${p.governorate===r.id?'selected':''}>${lang==='ar'?r.ar:r.en}</option>`
+  ).join('');
+  const maritalOptions = MARITAL_STATUS_OPTIONS.map(o=>
+    `<option value="${o.id}" ${p.marital_status===o.id?'selected':''}>${lang==='ar'?o.ar:o.en}</option>`
+  ).join('');
+  const eduOptions = EDUCATION_LEVELS.map(o=>
+    `<option value="${o.id}" ${p.education_level===o.id?'selected':''}>${lang==='ar'?o.ar:o.en}</option>`
+  ).join('');
+  const esc = v => v ? String(v).replace(/"/g,'&quot;') : '';
+  const initialDial = p.whatsapp_dial_code || (p.birth_country_iso ? findCountry(p.birth_country_iso)?.[3] : '') || '';
+  return `
+    <div class="pd-grid">
+      <div class="form-row"><span class="field-label">${t('pdBirthCountry')}</span>
+        <select class="field-input pd-text" id="pdBirthCountry"><option value="">${t('pdSelectPlaceholder')}</option>${countryOptions}</select>
+      </div>
+      <div class="form-row"><span class="field-label">${t('pdBirthCity')}</span>
+        <input class="field-input pd-text" id="pdBirthCity" list="pdBirthCityList" value="${esc(p.birth_city)}" placeholder="${t('pdBirthCityPlaceholder')}">
+        <datalist id="pdBirthCityList"></datalist>
+      </div>
+      <div class="form-row"><span class="field-label">${t('pdGovernorate')}</span>
+        <select class="field-input pd-text" id="pdGovernorate"><option value="">${t('pdSelectPlaceholder')}</option>${regionOptions}</select>
+      </div>
+      <div class="form-row"><span class="field-label">${t('pdCity')}</span>
+        <input class="field-input pd-text" id="pdCity" value="${esc(p.city)}" placeholder="${t('pdCityPlaceholder')}">
+      </div>
+      <div class="form-row"><span class="field-label">${t('pdDistrict')}</span>
+        <input class="field-input pd-text" id="pdDistrict" value="${esc(p.district)}">
+      </div>
+      <div class="form-row"><span class="field-label">${t('pdStreet')}</span>
+        <input class="field-input pd-text" id="pdStreet" value="${esc(p.street)}">
+      </div>
+      <div class="form-row"><span class="field-label">${t('pdPostalCode')}</span>
+        <input class="field-input" id="pdPostalCode" inputmode="numeric" value="${esc(p.postal_code)}">
+      </div>
+      <div class="form-row"><span class="field-label">${t('pdBuildingNumber')}</span>
+        <input class="field-input" id="pdBuildingNumber" inputmode="numeric" value="${esc(p.building_number)}">
+      </div>
+      <div class="form-row"><span class="field-label">${t('pdUnitNumber')}</span>
+        <input class="field-input" id="pdUnitNumber" inputmode="numeric" value="${esc(p.unit_number)}">
+      </div>
+      <div class="form-row"><span class="field-label">${t('pdNationalId')}</span>
+        <input class="field-input" id="pdNationalId" inputmode="numeric" value="${esc(p.national_id)}">
+      </div>
+      <div class="form-row"><span class="field-label">${t('pdMaritalStatus')}</span>
+        <select class="field-input pd-text" id="pdMaritalStatus"><option value="">${t('pdSelectPlaceholder')}</option>${maritalOptions}</select>
+      </div>
+      <div class="form-row"><span class="field-label">${t('pdEducationLevel')}</span>
+        <select class="field-input pd-text" id="pdEducationLevel"><option value="">${t('pdSelectPlaceholder')}</option>${eduOptions}</select>
+      </div>
+      <div class="form-row"><span class="field-label">${t('pdWhatsapp')}</span>
+        <div style="display:flex;gap:6px;">
+          <span id="pdWhatsappDialBadge" class="pd-dial-badge">${initialDial?'+'+initialDial:'—'}</span>
+          <input class="field-input" id="pdWhatsappNumber" type="tel" inputmode="tel" value="${esc(p.whatsapp_number)}" style="flex:1;" placeholder="${t('pdWhatsappPlaceholder')}">
+        </div>
+        <span style="font-size:11px;color:var(--text-dim);">${t('pdWhatsappHint')}</span>
+      </div>
+      <div class="form-row"><span class="field-label">${t('pdAltPhone')}</span>
+        <div style="display:flex;gap:6px;">
+          <select class="field-input pd-text" id="pdAltDialCode" style="flex:0 0 118px;">${dialOptions}</select>
+          <input class="field-input" id="pdAltNumber" type="tel" inputmode="tel" value="${esc(p.alt_number)}" style="flex:1;">
+        </div>
+      </div>
+    </div>
+  `;
+}
+/* Wires interactivity for a personalDetailsFormHTML() block already in the DOM:
+   birth-country → birth-city datalist + WhatsApp dial code auto-fill. */
+function wirePersonalDetailsForm(){
+  const countrySel = document.getElementById('pdBirthCountry');
+  if(!countrySel) return;
+  countrySel.onchange = async ()=>{
+    const c = findCountry(countrySel.value);
+    const badge = document.getElementById('pdWhatsappDialBadge');
+    if(badge) badge.textContent = c ? '+'+c[3] : '—';
+    const cityInput = document.getElementById('pdBirthCity');
+    const cityList = document.getElementById('pdBirthCityList');
+    if(!c || !cityInput || !cityList) return;
+    cityInput.placeholder = t('authLoadingWord');
+    const cities = await fetchCitiesForCountry(c[2]);
+    cityList.innerHTML = cities.map(name=>`<option value="${name.replace(/"/g,'&quot;')}">`).join('');
+    cityInput.placeholder = t('pdBirthCityPlaceholder');
+  };
+}
+/* Reads the form's current values into the shape update_my_profile_details expects.
+   Returns null (and shows msgElId) if a required field is missing. */
+function readPersonalDetailsForm(msgElId){
+  const val = id => (document.getElementById(id).value||'').trim();
+  const countryIso = val('pdBirthCountry');
+  const country = findCountry(countryIso);
+  const fields = {
+    p_birth_country_iso: countryIso,
+    p_birth_country_name: country ? country[2] : '',
+    p_birth_city: val('pdBirthCity'),
+    p_governorate: val('pdGovernorate'),
+    p_city: val('pdCity'),
+    p_district: val('pdDistrict'),
+    p_street: val('pdStreet'),
+    p_postal_code: val('pdPostalCode'),
+    p_building_number: val('pdBuildingNumber'),
+    p_unit_number: val('pdUnitNumber'),
+    p_national_id: val('pdNationalId'),
+    p_marital_status: val('pdMaritalStatus'),
+    p_education_level: val('pdEducationLevel'),
+    p_whatsapp_dial_code: country ? country[3] : '',
+    p_whatsapp_number: val('pdWhatsappNumber'),
+    p_alt_dial_code: document.getElementById('pdAltDialCode').value || '',
+    p_alt_number: val('pdAltNumber'),
+  };
+  const required = ['p_birth_country_iso','p_birth_city','p_governorate','p_city','p_district','p_street','p_postal_code','p_building_number','p_unit_number','p_national_id','p_marital_status','p_education_level','p_whatsapp_number'];
+  const missing = required.some(k=> !fields[k]);
+  if(missing){
+    const el = document.getElementById(msgElId);
+    if(el){ el.style.color='var(--sell)'; el.textContent = t('pdRequiredMsg'); el.style.display='block'; }
+    return null;
+  }
+  return fields;
+}
+
 /* ============ Subscription plans ============ */
 const subscriptionPlans = [
   { id:'saudi', nameKey:'planSaudiName', descKey:'planSaudiDesc', price:3000, currency:'SAR', featured:false },
@@ -6042,7 +6412,7 @@ function confirmSubscription(planId){
     <div class="modal-note">${msg}</div>
     <div class="form-row">
       <span class="field-label">${t('phoneLabel')}</span>
-      <input class="field-input" style="text-align:right;" id="subPhoneInput" type="tel" placeholder="05xxxxxxxx">
+      <input class="field-input" style="text-align:start;" id="subPhoneInput" type="tel" placeholder="05xxxxxxxx">
     </div>
     <div id="subPhoneError" style="color:var(--sell);font-size:12.5px;display:none;">${t('phoneErrorMsg')}</div>
     <button class="modal-btn primary" id="subConfirmYes">${t('yesBtn')}</button>
@@ -6106,7 +6476,7 @@ function openCashbackModal(){
     <div class="modal-note">${t('cashbackIntro')}</div>
     <div class="form-row">
       <span class="field-label">${t('cashbackAmountLabel')}</span>
-      <input class="field-input" style="text-align:right;" id="cashbackAmountInput" type="number" min="1" step="0.01" placeholder="1000">
+      <input class="field-input" style="text-align:start;" id="cashbackAmountInput" type="number" min="1" step="0.01" placeholder="1000">
     </div>
     <div class="currency-toggle">
       <button type="button" class="currency-toggle-btn active" id="cashbackCurSAR" data-currency="SAR">﷼ ${t('currencySAR')}</button>
@@ -6114,7 +6484,7 @@ function openCashbackModal(){
     </div>
     <div class="form-row">
       <span class="field-label">${t('phoneLabel')}</span>
-      <input class="field-input" style="text-align:right;" id="cashbackPhoneInput" type="tel" placeholder="05xxxxxxxx">
+      <input class="field-input" style="text-align:start;" id="cashbackPhoneInput" type="tel" placeholder="05xxxxxxxx">
     </div>
     <div id="cashbackError" style="color:var(--sell);font-size:12.5px;display:none;"></div>
     <button class="modal-btn primary" id="cashbackSubmitBtn">${t('cashbackSubmitBtn')}</button>
@@ -6158,7 +6528,7 @@ function openAddBalanceModal(){
     <div class="modal-note">${t('depositIntro')}</div>
     <div class="form-row">
       <span class="field-label">${t('depositAmountLabel')}</span>
-      <input class="field-input" style="text-align:right;" id="depositAmountInput" type="number" min="1" step="0.01" placeholder="1000">
+      <input class="field-input" style="text-align:start;" id="depositAmountInput" type="number" min="1" step="0.01" placeholder="1000">
     </div>
     <div class="currency-toggle">
       <button type="button" class="currency-toggle-btn active" id="depositCurSAR" data-currency="SAR">﷼ ${t('currencySAR')}</button>
@@ -6166,7 +6536,7 @@ function openAddBalanceModal(){
     </div>
     <div class="form-row">
       <span class="field-label">${t('phoneLabel')}</span>
-      <input class="field-input" style="text-align:right;" id="depositPhoneInput" type="tel" placeholder="05xxxxxxxx">
+      <input class="field-input" style="text-align:start;" id="depositPhoneInput" type="tel" placeholder="05xxxxxxxx">
     </div>
     <div id="depositError" style="color:var(--sell);font-size:12.5px;display:none;"></div>
     <button class="modal-btn primary" id="depositSubmitBtn">${t('depositSubmitBtn')}</button>
@@ -6255,19 +6625,19 @@ function openWithdrawModal(){
     <div class="modal-note" style="color:var(--buy);font-weight:600;">${t('balance')}: ${fmt(balance,2)} ${t('currencySAR')}</div>
     <div class="form-row">
       <span class="field-label">${t('bankNameLabel')}</span>
-      <input class="field-input" style="text-align:right;" id="withdrawBankNameInput" type="text" placeholder="بنك الراجحي">
+      <input class="field-input" style="text-align:start;" id="withdrawBankNameInput" type="text" placeholder="${t('bankNamePlaceholder')}">
     </div>
     <div class="form-row">
       <span class="field-label">${t('bankAccountLabel')}</span>
-      <input class="field-input" style="text-align:right;" id="withdrawAccountInput" type="text" placeholder="0123456789">
+      <input class="field-input" style="text-align:start;" id="withdrawAccountInput" type="text" placeholder="0123456789">
     </div>
     <div class="form-row">
       <span class="field-label">${t('ibanLabel')}</span>
-      <input class="field-input" style="text-align:right;" id="withdrawIbanInput" type="text" placeholder="SA0000000000000000000000">
+      <input class="field-input" style="text-align:start;" id="withdrawIbanInput" type="text" placeholder="SA0000000000000000000000">
     </div>
     <div class="form-row">
       <span class="field-label">${t('withdrawAmountLabel')}</span>
-      <input class="field-input" style="text-align:right;" id="withdrawAmountInput" type="number" min="1" step="0.01" placeholder="1000">
+      <input class="field-input" style="text-align:start;" id="withdrawAmountInput" type="number" min="1" step="0.01" placeholder="1000">
     </div>
     <div class="currency-toggle">
       <button type="button" class="currency-toggle-btn active" id="withdrawCurSAR" data-currency="SAR">﷼ ${t('currencySAR')}</button>
@@ -6275,7 +6645,7 @@ function openWithdrawModal(){
     </div>
     <div class="form-row">
       <span class="field-label">${t('phoneLabel')}</span>
-      <input class="field-input" style="text-align:right;" id="withdrawPhoneInput" type="tel" placeholder="05xxxxxxxx">
+      <input class="field-input" style="text-align:start;" id="withdrawPhoneInput" type="tel" placeholder="05xxxxxxxx">
     </div>
     <div id="withdrawError" style="color:var(--sell);font-size:12.5px;display:none;"></div>
     <button class="modal-btn primary" id="withdrawSubmitBtn">${t('withdrawSubmitBtn')}</button>
@@ -6769,6 +7139,20 @@ function renderAdminStockPricesModal(){
     if(data && data.session && data.session.user){
       currentUser = data.session.user;
       await checkIsAdmin();
+      // Anyone (non-admin) who verified but closed the tab before finishing
+      // the mandatory personal-details step gets sent back to it here too.
+      if(!currentIsAdmin){
+        try {
+          const { data: profRow } = await supabaseClient.from('profiles').select('profile_completed').eq('id', currentUser.id).maybeSingle();
+          if(profRow && profRow.profile_completed === false){
+            pendingCompleteProfileUser = currentUser;
+            showLoginGate('completeProfile', false);
+            return;
+          }
+        } catch(err){
+          console.warn('could not check profile_completed on load:', err);
+        }
+      }
       // Same frozen-account gate as fresh logins — a refreshed page must not
       // slip a frozen customer back into the app.
       if(!currentIsAdmin){
